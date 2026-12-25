@@ -38,3 +38,12 @@ python3 -m sql_lineage.cli impact --sql-dir sample_sql --target stg_orders
 # Run automated tests
 python3 -m unittest discover -s tests -v
 ```
+
+## Upstream Cross-Check (`sqlglot`)
+
+Run `python benchmarks/sqlglot_crosscheck.py` (requires optional `sqlglot`) to cross-verify physical source-table resolution against `sqlglot` AST parsing. Measured with `sqlglot 30.41.0`:
+
+| Query | Match | `sql-lineage-column-tracer` | `sqlglot 30.41.0` |
+|---|---|---|---|
+| `cte_join` | `True` | `['raw.customers', 'raw.orders']` | `['raw.customers', 'raw.orders']` |
+| `simple_select` | `True` | `['silver.orders']` | `['silver.orders']` |
