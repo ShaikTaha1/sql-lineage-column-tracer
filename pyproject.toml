@@ -1,0 +1,9 @@
+[project]
+name = "sql-lineage-column-tracer"
+version = "0.1.0"
+description = "Zero-dependency static SQL parser for table/column lineage, blast-radius tracing, and Mermaid graph export."
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+sql-lineage = "sql_lineage.cli:main"
