@@ -8,6 +8,10 @@ Zero-dependency static SQL analyzer that parses multi-statement warehouse script
 
 ## Example Output Graph
 
+<p align="center">
+  <img src="./assets/lineage-flow.svg" alt="Static SQL Lineage Flow" width="100%" />
+</p>
+
 ```mermaid
 flowchart LR
     raw_orders --> stg_orders
