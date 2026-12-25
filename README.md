@@ -16,6 +16,12 @@ flowchart LR
     fact_orders --> mart_daily_revenue
 ```
 
+## Architecture Decision & Edge-Case Tests
+
+- **ADR:** [`docs/ADR-001-static-lineage-tradeoffs.md`](docs/ADR-001-static-lineage-tradeoffs.md) — CTE resolution strategy, zero-dep trade-offs, and comparison to full AST parsers.
+- **Edge-Case Tests:** [`tests/test_edge_cases.py`](tests/test_edge_cases.py) — commented-out joins ignored, `INSERT INTO`, and unknown targets (**4/4 tests passing**).
+- **Governance:** [`SECURITY.md`](SECURITY.md) · [`CONTRIBUTING.md`](CONTRIBUTING.md)
+
 ## Quick Start
 
 ```bash
