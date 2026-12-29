@@ -47,3 +47,12 @@ Run `python benchmarks/sqlglot_crosscheck.py` (requires optional `sqlglot`) to c
 |---|---|---|---|
 | `cte_join` | `True` | `['raw.customers', 'raw.orders']` | `['raw.customers', 'raw.orders']` |
 | `simple_select` | `True` | `['silver.orders']` | `['silver.orders']` |
+
+Expanded parity check (4 query patterns including chained CTEs and 3-way joins) — all **4 / 4** match `sqlglot 30.41.0`:
+
+| Query | Match | Resolved Source Tables |
+|---|---|---|
+| `cte_join` | `True` | `['raw.customers', 'raw.orders']` |
+| `simple_select` | `True` | `['silver.orders']` |
+| `chained_ctes` | `True` | `['raw.customers', 'raw.orders']` |
+| `multi_join` | `True` | `['silver.customers', 'silver.orders', 'silver.products']` |
